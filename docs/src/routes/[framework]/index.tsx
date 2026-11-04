@@ -37,8 +37,9 @@ function Spinner() {
 }
 
 function ComponentCard(props: ComponentItem & { framework: FrameworkId; ready: () => boolean }) {
+  // Demos keep their intrinsic size: clip wide ones to the card instead of letting them scroll the page.
   return (
-    <li class="border-border relative flex aspect-square items-center justify-center border-r border-b">
+    <li class="border-border relative flex aspect-square items-center justify-center-safe overflow-hidden border-r border-b">
       <a
         href={frameworkHref(props.framework, `/components/${props.slug}`)}
         class="text-gray-11 hover:text-gray-12 absolute top-4 left-4 transition-colors"
@@ -89,7 +90,7 @@ export default function Home() {
 
   return (
     <main class="m-4 lg:m-16">
-      <ul class="border-border grid border-t border-l md:grid-cols-[repeat(auto-fit,minmax(380px,1fr))]">
+      <ul class="border-border grid grid-cols-1 border-t border-l md:grid-cols-[repeat(auto-fit,minmax(380px,1fr))]">
         <For each={components()}>
           {(component) => <ComponentCard {...component} framework={framework().id} ready={() => component.order < budget()} />}
         </For>
